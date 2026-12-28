@@ -34,7 +34,7 @@ dd small{font-size:.45em;font-weight:600;margin-left:.15em;letter-spacing:0}
 dl p{font-size:14px;color:#d5e8ea}
 
 .find{background:var(--zone)}
-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto auto;gap:12px;align-items:end;padding-block:20px 10px}
+.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto auto;gap:12px;align-items:end;padding-block:20px 10px}
 label{display:block;font-size:14px;font-weight:650;margin-bottom:5px}
 select,button{font:inherit;min-height:46px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 select{width:100%;padding:0 10px;border-color:var(--soft)}
@@ -73,12 +73,12 @@ footer p+p{margin-top:4px}
 
 @media(max-width:1240px){header svg{opacity:.45}}
 @media(max-width:860px){
-  form{grid-template-columns:repeat(6,minmax(0,1fr))}form>div{grid-column:span 2}form button{grid-column:span 3}
+  .form{grid-template-columns:repeat(6,minmax(0,1fr))}.form>div{grid-column:span 2}.form button{grid-column:span 3}
   .charts{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:600px){
   dl{grid-template-columns:repeat(2,minmax(0,1fr))}dl div:first-child{grid-column:span 2}
-  form>div{grid-column:1/-1}
+  .form>div{grid-column:1/-1}
   .bar{grid-template-columns:6.4em minmax(0,1fr) 8em;gap:8px;font-size:14px}
   thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   table,tbody{display:block}
@@ -111,13 +111,13 @@ footer p+p{margin-top:4px}
 </header>
 
 <section class="find" aria-label="검색 조건"><div class="in">
-  <form id="form">
+  <div class="form" role="search">
     <div><label for="city">방문 지역</label><select id="city"><option value="">전체 지역</option></select></div>
     <div><label for="age">연령대</label><select id="age"><option value="">전체 연령대</option></select></div>
     <div><label for="purpose">여행 목적</label><select id="purpose"><option value="">전체 목적</option></select></div>
-    <button class="go" id="search" type="submit">검색</button>
+    <button class="go" id="search" type="button">검색</button>
     <button id="reset" type="button">초기화</button>
-  </form>
+  </div>
   <p id="status" role="status"></p>
 </div></section>
 
@@ -8643,8 +8643,8 @@ TS07833,2025-12-31,장수군,40대,전북 외,미식,가족,2,자가용,3,322000
   }
 
   const selected = () => Object.fromEntries(Object.keys(filters).map(id => [id, $(id).value]));
-  $('form').addEventListener('submit', e => {
-    e.preventDefault();
+  // Artifact처럼 폼 전송이 차단된 프레임에서는 submit 이벤트가 발생하지 않으므로 클릭으로 처리
+  $('search').addEventListener('click', () => {
     applied = selected(); page = 1; draw();
   });
   $('reset').addEventListener('click', () => {
